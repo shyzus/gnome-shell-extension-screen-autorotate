@@ -72,17 +72,12 @@ export default class ScreenAutoRotateExtension extends Extension {
       this._remove_manual_flip();
     }
 
-    /* Timeout needed due to unknown race condition causing 'Auto Rotate'
-    *  Quick Toggle to be undefined for a brief moment.
-    */
-    this._timeoutId = setTimeout(() => {
       this._set_hide_lock_rotate(this._settings.get_boolean('hide-lock-rotate'));
 
       if (!this._settings.get_boolean('skip-initial-rotation')) {
         // Rotate once on start up to the orientation detected by the claimed accelerometer
         this.rotate_to(this._sensor_proxy.get_accelerometer_orientation());
       }
-    }, 1000);
   }
 
   toggle_rotation_lock() {
