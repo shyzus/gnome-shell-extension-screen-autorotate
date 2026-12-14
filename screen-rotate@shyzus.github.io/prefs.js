@@ -130,11 +130,6 @@ export default class MyExtensionPreferences extends ExtensionPreferences {
       valign: Gtk.Align.CENTER,
     });
 
-    const flipOrientationSwitch = new Gtk.Switch({
-      active: window._settings.get_boolean('flip-orientation'),
-      valign: Gtk.Align.CENTER,
-    });
-
     const setOffsetSpinButton = Gtk.SpinButton.new_with_range(0, 3, 1);
     setOffsetSpinButton.value = window._settings.get_int('orientation-offset');
 
@@ -282,9 +277,6 @@ export default class MyExtensionPreferences extends ExtensionPreferences {
 
     window._settings.bind('invert-vertical-rotation-direction',
       invertVerticalRotationSwitch, 'active', Gio.SettingsBindFlags.DEFAULT);
-
-    window._settings.bind('flip-orientation',
-      flipOrientationSwitch, 'active', Gio.SettingsBindFlags.DEFAULT);
 
     window._settings.bind('orientation-offset',
       setOffsetSpinButton, 'value', Gio.SettingsBindFlags.DEFAULT);

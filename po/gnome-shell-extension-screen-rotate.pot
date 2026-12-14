@@ -78,10 +78,6 @@ msgstr ""
 msgid "Invert vertical rotation"
 msgstr ""
 
-#: screen-rotate@shyzus.github.io/prefs.js:65
-msgid "Flip orientation"
-msgstr ""
-
 #: screen-rotate@shyzus.github.io/prefs.js:66
 msgid "e.g: Landscape to Portrait. Default is Landscape"
 msgstr ""
