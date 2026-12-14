@@ -79,10 +79,6 @@ msgstr "Инвертировать горизонтальный поворот"
 msgid "Invert vertical rotation"
 msgstr "Инвертировать вертикальный поворот"
 
-#: screen-rotate@shyzus.github.io/prefs.js:65
-msgid "Flip orientation"
-msgstr "Сменить ориентацию"
-
 #: screen-rotate@shyzus.github.io/prefs.js:66
 msgid "e.g: Landscape to Portrait. Default is Landscape"
 msgstr "Например: из ландшафтной в портретную. По умолчанию ландшафтная"
