@@ -61,12 +61,6 @@ export default class MyExtensionPreferences extends ExtensionPreferences {
     });
     orientationGroup.add(invertVerticalRow);
 
-    const flipOrientationRow = new Adw.ActionRow({
-      title: _('Flip orientation'),
-      subtitle: _('e.g: Landscape to Portrait. Default is Landscape')
-    });
-    orientationGroup.add(flipOrientationRow);
-
     const setOffsetRow = new Adw.ActionRow({
       title: _('Set orientation offset'),
       subtitle: _('Valid offset range: 0 to 3. Default is 0') + '\n' +
@@ -310,9 +304,6 @@ export default class MyExtensionPreferences extends ExtensionPreferences {
 
     invertVerticalRow.add_suffix(invertVerticalRotationSwitch);
     invertVerticalRow.activatable_widget = invertVerticalRotationSwitch;
-
-    flipOrientationRow.add_suffix(flipOrientationSwitch);
-    flipOrientationRow.activatable_widget = flipOrientationSwitch;
 
     setOffsetRow.add_suffix(setOffsetSpinButton);
     setOffsetRow.activatable_widget = setOffsetSpinButton;
