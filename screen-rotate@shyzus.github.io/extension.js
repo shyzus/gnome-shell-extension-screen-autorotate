@@ -46,6 +46,14 @@ export default class ScreenAutoRotateExtension extends Extension {
     this._orientation_settings_handler = this._orientation_settings.connect('changed::' + ORIENTATION_LOCK_KEY, this._orientation_lock_changed.bind(this));
 
     this._sensor_proxy = new SensorProxy(this.rotate_to.bind(this));
+    this._display_config_signal_id = Gio.DBus.session.signal_subscribe(
+      'org.gnome.Mutter.DisplayConfig', 'org.freedesktop.DBus.Properties', 'PropertiesChanged',
+      '/org/gnome/Mutter/DisplayConfig', 'org.gnome.Mutter.DisplayConfig', Gio.DBusSignalFlags.NONE,
+      (_connection, _sender, _path, _iface, _signal, params) => {
+        const [, changed] = params.deep_unpack();
+        if (this._state && changed.PanelOrientationManaged?.unpack() === false)
+          this.rotate_to(this._sensor_proxy.get_accelerometer_orientation());
+      });
 
     this._state = false;
 
@@ -223,6 +231,7 @@ export default class ScreenAutoRotateExtension extends Extension {
   }
   
   rotate_to(orientation) {
+    if (!Object.hasOwn(Orientation, orientation)) return;
     const sensor = Orientation[orientation];
     const invert_horizontal_direction = this._settings.get_boolean('invert-horizontal-rotation-direction');
     const invert_vertical_direction = this._settings.get_boolean('invert-vertical-rotation-direction');
@@ -281,6 +290,7 @@ export default class ScreenAutoRotateExtension extends Extension {
     clearTimeout(this._timeoutId);
     this._timeoutId = null;
     this._remove_manual_flip();
+    Gio.DBus.session.signal_unsubscribe(this._display_config_signal_id);
     this._sensor_proxy.destroy();
     this._orientation_settings.disconnect(this._orientation_settings_handler);
     this._orientation_settings = null;

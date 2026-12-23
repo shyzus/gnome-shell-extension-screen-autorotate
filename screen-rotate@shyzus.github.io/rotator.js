@@ -75,7 +75,9 @@ export function rotate_to(transform) {
     if (target_monitor === undefined) {
       target_monitor = state.monitors[0]
     }
+    if (!target_monitor) return;
     let logical_monitor = state.get_logical_monitor_for(target_monitor.connector);
+    if (!logical_monitor || logical_monitor.transform === transform) return;
     logical_monitor.transform = transform;
     let variant = state.pack_to_apply(this.Methods['temporary']);
     call_dbus_method('ApplyMonitorsConfig', null, variant);
